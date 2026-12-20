@@ -2,9 +2,9 @@ import cv2
 from ultralytics import YOLO
 
 VIDEO_PATH = "videos/test_clip.mp4"
-OUTPUT_PATH = "videos/test_clip_detected.mp4"
+OUTPUT_PATH = "videos/test_clip_tracked.mp4"
 
-model = YOLO("yolo26n.pt")
+model = YOLO("yolo26s.pt")
 cap = cv2.VideoCapture(VIDEO_PATH)
 
 # Read the video's size and speed so the output video matches
@@ -22,10 +22,10 @@ while True:
     ok, frame = cap.read()
     if not ok:
         break
-
-    # Same as before: find people, draw boxes
-    # verbose=False stops YOLO printing a line for every frame
-    result = model(frame, classes=[0], verbose=False)[0]
+    
+    # track() = detect people, then match each box to the boxes in the previous frame
+    # persist=True tells it to remember the players from earlier frames between calls
+    result = model.track(frame, classes=[0], persist=True, verbose=False, tracker="my_tracker.yaml",imgsz=1280)[0]
     annotated = result.plot()
 
     # Add this boxed picture to the output video

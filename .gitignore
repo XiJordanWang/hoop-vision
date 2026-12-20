@@ -3,7 +3,6 @@ videos/
 *.mov
 *.pt
 runs/
-.venv/
 __pycache__/
 .DS_Store
 .venv/
