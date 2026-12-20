@@ -1,0 +1,11 @@
+videos/
+*.mp4
+*.mov
+*.pt
+runs/
+.venv/
+__pycache__/
+.DS_Store
+.venv/
+.pt
+*.jpg
